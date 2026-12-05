@@ -13,6 +13,7 @@ mkdir -p "$OUT"
 
 export DISPLAY=${SMOKE_DISPLAY:-:42}
 export HOME=$(mktemp -d)
+export XDG_CONFIG_HOME=$HOME/.config   # CI runners may point this elsewhere
 export XDG_RUNTIME_DIR=$HOME/runtime && mkdir -p -m 700 "$XDG_RUNTIME_DIR"
 export FAKE_ONEDRIVE_INTERVAL=2
 export LC_ALL=C.UTF-8 LANG=C.UTF-8 LANGUAGE=
