@@ -1,115 +1,130 @@
-# Introduction
+# onedrive_tray
 
-This is a simple program to create a system tray icon and display program status for onedrive client developed by abraunegg.
+A small system tray application that runs and monitors the
+[OneDrive client developed by abraunegg](https://github.com/abraunegg/onedrive).
 
-Click with the left mouse button and the program shows the synchronization progress.
-Click with the right mouse button and a menu with the available options is shown.
-Click with the mid mouse button and the program shows the PID of the onedrive client.
+- **Left click** on the icon shows the *Recent events* window with the synchronization progress.
+- **Right click** opens a menu with the available options (free space, open the OneDrive folder,
+  suspend/restart the synchronization, icon color, ...).
+- **Middle click** shows the PID of the onedrive client.
 
-The program was written using lib QT 5.13.0.
+The application is written in C++17 with Qt. It builds with **Qt 6** (preferred) or **Qt 5.15**.
 
-To use the program you must first compile and install the onedrive client available at https://github.com/abraunegg/onedrive.
+To use it you must first install the onedrive client from https://github.com/abraunegg/onedrive.
 
-# How to compile
+## Building
 
-The steps bellow should be suffice to compile the program:
+### Dependencies
+
+Debian / Ubuntu, Qt 6:
+
+```
+sudo apt install cmake g++ qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev
+```
+
+Debian / Ubuntu, Qt 5:
+
+```
+sudo apt install cmake g++ qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools
+```
+
+Fedora (Qt 6): `sudo dnf install cmake gcc-c++ qt6-qtbase-devel qt6-qtsvg-devel qt6-qttools-devel`
+
+Arch Linux (Qt 6): `sudo pacman -S cmake qt6-base qt6-svg qt6-tools`
+
+### Compile
 
 ```
 git clone https://github.com/DanielBorgesOliveira/onedrive_tray.git
-
 cd onedrive_tray
-
-mkdir build
-
-cd build
-
-qmake ../systray.pro
-
-make
+cmake -S . -B build
+cmake --build build
 ```
 
-This will create systray binary.
+This creates the `build/onedrive_tray` binary. Qt 6 is used when it is available; to force a
+version pass `-DONEDRIVE_TRAY_QT_MAJOR=5` (or `6`) to the first `cmake` command.
 
-Tested with QT 5.12.6 and 5.13.0.
+Run the unit tests with `ctest --test-dir build`.
 
-# How to execute
-
-First move the binary to your path:
-
-```
-sudo cp onedrive_tray /usr/local/bin/onedrive_tray
-```
-
-If exists, move to your path the translation file corresponding to your country. For example for french users :
+### Install
 
 ```
-sudo cp onedrive_tray_fr.qm /usr/local/bin/onedrive_tray_fr.qm
+sudo cmake --install build
 ```
 
-Then execute the program:
+By default this installs `/usr/local/bin/onedrive_tray` and the systemd user unit
+`/usr/local/lib/systemd/user/onedrive_tray.service`. Use `-DCMAKE_INSTALL_PREFIX=/usr` to install
+under `/usr`, and `-DSYSTEMD_USER_UNIT_DIR=...` to put the unit somewhere else.
+
+Translations are compiled into the binary, so there are no `.qm` files to copy.
+
+## Running
 
 ```
-onedrive_tray --onedrive-path [path to onedrive client] --onedrive-args [onedrive client arguments].
+onedrive_tray --onedrive-path [path to onedrive client] --onedrive-args "[onedrive client arguments]"
 ```
 
-If you want the program to execute every time you log in you can put it in the auto start scripts.
+Options:
 
-You can alternatively install with make:
+| Option | Description |
+| --- | --- |
+| `-p`, `--onedrive-path <path>` | Path to the onedrive program (default: `onedrive` from `PATH`) |
+| `-a`, `--onedrive-args <args>` | Arguments passed to onedrive (default: `--verbose --monitor`). Quotes are respected, e.g. `--onedrive-args '--confdir "~/My Config" --monitor'` |
+| `-s`, `--silent-fail` | Do not show an error dialog when no system tray is available |
 
-```
-sudo make install
-```
-
-This will include a systemd service that can be enabled to auto start the application:
-
-```
-systemctl enable --user onedrive_tray.service
-```
-
-## Create a translation file
-
-- Modify the file systray.pro : on the line TRANSLATIONS, add the name of a new translation file (onedrive_tray_xx.ts where xx corresponds to your country).
-
-- In a terminal, go to the path where is your source code files and execute the command
+To start it automatically when you log in, enable the systemd user service:
 
 ```
-lupdate systray.pro
+systemctl --user enable --now onedrive_tray.service
 ```
 
-If "lupdate" responds with the error “could not exec /usr/lib/x86_64-linux-gnu/qt5/bin/lupdate: No such file or directory” execute:
-```
-sudo apt-get install qttools5-dev-tools
-```
+The settings (icon color, window size and position) are stored in
+`~/.config/onedrive_tray/onedrive_tray.conf`.
 
-This command initiates the onedrive_tray_xx.ts file.
-
-- Now execute the command
+## Project layout
 
 ```
-linguist
+CMakeLists.txt          build definition
+src/                    application sources
+tests/                  unit tests (Qt Test)
+resources/              icons and the Qt resource file
+translations/           Qt Linguist .ts files
+dist/                   systemd user unit template
 ```
 
-This command launches the application "linguist" to write the translations. First open your onedrive_tray_xx.ts file and write the translations. When your translations are done, save the file and release the file (menu File). The release action create the onedrive_tray_xx.qm file.
+## Translations
 
-For more informations about the translation in Qt, you can visit the [Qt documentation](https://doc.qt.io/qt-5/qtlinguist-index.html).
+The translations are the `translations/onedrive_tray_xx.ts` files. To add a language:
 
-## Configure proxy settings
+1. Copy an existing file to `translations/onedrive_tray_xx.ts` (where `xx` is the language code) and
+   change the `language` attribute at the top, or create it with `lupdate src -ts translations/onedrive_tray_xx.ts`.
+2. Re-run `cmake -S . -B build` so the new file is picked up.
+3. Refresh the file with the current source strings. With Qt 6: `cmake --build build --target update_translations`.
+   With Qt 5: `lupdate src -ts translations/onedrive_tray_xx.ts`.
+4. Translate it with `linguist translations/onedrive_tray_xx.ts`.
+5. Rebuild. The translation is compiled and embedded automatically.
 
-- If you execute the program directly from the command line, you can **set environment variables: "HTTP_PROXY" and "HTTPS_PROXY"** to let onedrive subprocess inherit these settings because of QT features.
+To test a translation without rebuilding, put a compiled `onedrive_tray_xx.qm` next to the binary;
+it takes precedence over the embedded one.
 
-- If you use the systemd service, you can achieve this by editing the "/usr/lib/systemd/user/onedrive_tray.service" file and add (please properly replace "ip.address:port" with your proxy settings)
+See the [Qt Linguist manual](https://doc.qt.io/qt-6/qtlinguist-index.html) for more.
+
+## Proxy settings
+
+- When running the program directly from a shell, set the `HTTP_PROXY` and `HTTPS_PROXY`
+  environment variables; the onedrive subprocess inherits them.
+- When using the systemd service, run `systemctl --user edit onedrive_tray.service` and add
+  (replacing `ip.address:port` with your proxy):
 
   ```
+  [Service]
   Environment="HTTP_PROXY=http://ip.address:port"
   Environment="HTTPS_PROXY=http://ip.address:port"
   ```
 
-  to the "[Service]" section of the service unit file.
-  
-- Reference: Official onedrive_abraunegg document ([Link](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#access-onedrive-service-through-a-proxy)).
+- Reference: [onedrive documentation](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#access-onedrive-service-through-a-proxy).
 
-# Pre-compiled Binaries
+## Pre-compiled binaries
 
-If you do not have the necessary knowledge to compile a Linux program or simply you have no patience to compile another package you can download a pre-compiled binary developed by the community. Bellow, there are some packages available.
-
-- This is an AUR package compile by [jugendhacker](https://github.com/jugendhacker) for ArchLinux. You can get it in [https://aur.archlinux.org/packages/onedrive_tray-git/](https://aur.archlinux.org/packages/onedrive_tray-git/).
+- AUR package for Arch Linux maintained by [jugendhacker](https://github.com/jugendhacker):
+  https://aur.archlinux.org/packages/onedrive_tray-git/

@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/images">
+        <file alias="OneDrive.svg">icons/OneDrive.svg</file>
+        <file alias="OneDrive-sync.svg">icons/OneDrive-sync.svg</file>
+    </qresource>
+</RCC>

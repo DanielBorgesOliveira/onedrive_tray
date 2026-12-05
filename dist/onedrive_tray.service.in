@@ -5,7 +5,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/local/bin/onedrive_tray -s
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/onedrive_tray -s
 Restart=on-failure
 RestartSec=7
 RestartPreventExitStatus=3
