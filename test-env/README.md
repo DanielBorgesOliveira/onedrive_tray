@@ -42,7 +42,7 @@ Set these as environment variables before `docker compose up` (in PowerShell:
 | --- | --- | --- |
 | `ONEDRIVE_MODE` | `fake` | `fake` uses a simulated onedrive client, `real` uses the abraunegg client installed in the image |
 | `ONEDRIVE_ARGS` | app default (`--verbose --monitor`) | Value passed to `--onedrive-args` |
-| `APP_LANG` | English | Locale of the app, e.g. `fr_FR.UTF-8`, `de_DE.UTF-8`, `es_ES.UTF-8`, `it_IT.UTF-8`, `nl_NL.UTF-8`, `cs_CZ.UTF-8` |
+| `APP_LANG` | English | Locale of the app, e.g. `fr_FR.UTF-8`, `de_DE.UTF-8`, `es_ES.UTF-8`, `it_IT.UTF-8`, `nl_NL.UTF-8`, `cs_CZ.UTF-8`, `pt_BR.UTF-8` |
 
 ## Fake OneDrive (default)
 
