@@ -13,11 +13,9 @@ jobs:
       matrix:
         include:
           - qt: 6
-            packages: qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev
-            xvfb stalonetray xdotool x11-utils imagemagick
+            packages: qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev xvfb stalonetray xdotool x11-utils imagemagick
           - qt: 5
-            packages: qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools
-            xvfb stalonetray xdotool x11-utils imagemagick
+            packages: qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools xvfb stalonetray xdotool x11-utils imagemagick
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
