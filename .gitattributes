@@ -1,0 +1,6 @@
+# Shell scripts must keep LF endings, also on Windows checkouts (used in Docker)
+*.sh text eol=lf
+test-env/** text eol=lf
+*.png binary
+*.xcf binary
+*.qm binary

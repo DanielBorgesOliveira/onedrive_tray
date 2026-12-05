@@ -14,8 +14,10 @@ jobs:
         include:
           - qt: 6
             packages: qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libgl-dev
+            xvfb stalonetray xdotool x11-utils imagemagick
           - qt: 5
             packages: qtbase5-dev libqt5svg5-dev qttools5-dev qttools5-dev-tools
+            xvfb stalonetray xdotool x11-utils imagemagick
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
@@ -26,5 +28,13 @@ jobs:
         run: cmake --build build --parallel
       - name: Test
         run: ctest --test-dir build --output-on-failure
+      - name: Smoke test
+        run: test-env/smoke-test.sh build/onedrive_tray smoke
+      - name: Upload smoke test screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-qt${{ matrix.qt }}
+          path: smoke/
       - name: Install
         run: DESTDIR=$PWD/stage cmake --install build && find stage -type f

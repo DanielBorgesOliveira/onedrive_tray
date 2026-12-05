@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Simulates the console output of the abraunegg onedrive client in --monitor
+# mode, so onedrive_tray can be tested without a Microsoft account.
+# Options it understands: --confdir <dir> | --confdir=<dir> (others are ignored).
+# Set FAKE_ONEDRIVE_INTERVAL (seconds between sync cycles, default 20).
+
+interval=${FAKE_ONEDRIVE_INTERVAL:-20}
+trap 'echo "Received termination signal, exiting"; exit 0' TERM INT
+
+echo "Fake onedrive started with arguments: $*" >&2
+
+free=5368709120
+cycle=0
+files=("Documents/Report 2026.docx" "Pictures/Holidays/beach.jpg" "Music/song.mp3" "Projects/notes <draft>.txt")
+
+echo "Configuring Global Azure AD Endpoints"
+echo "Initializing the Synchronization Engine ..."
+echo "Initializing monitor ..."
+echo "OneDrive monitor interval (seconds): $interval"
+
+while true; do
+    cycle=$((cycle + 1))
+    f=${files[$((cycle % ${#files[@]}))]}
+
+    echo "Syncing changes from OneDrive ..."
+    sleep 2
+    printf 'Downloading file %s ... ' "$f"
+    sleep 2
+    echo "done."
+    printf 'Uploading new file %s ... ' "Uploads/cycle-$cycle.txt"
+    sleep 2
+    echo "done."
+    echo "Creating local directory: Shared/Folder $cycle"
+    echo "Successfully created the remote directory Backup/$cycle on OneDrive"
+    echo "Moving Old/name-$cycle.txt to New/name-$cycle.txt"
+    echo "Deleting item from OneDrive: Trash/old-$cycle.tmp"
+
+    # Every third cycle, report an error on stderr like the real client does
+    if (( cycle % 3 == 0 )); then
+        echo "ERROR: Microsoft OneDrive API returned an error with the following message:" >&2
+        echo "  Error Message: HTTP request returned status code 429 (Too Many Requests)" >&2
+    fi
+
+    free=$((free - 1048576 * cycle))
+    echo "Remaining Free Space: $free"
+    echo "Sync with OneDrive is complete"
+    sleep "$interval"
+done

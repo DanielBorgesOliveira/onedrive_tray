@@ -1,0 +1,47 @@
+# Test environment for onedrive_tray. From the repository root:
+#   docker compose -f test-env/compose.yaml up --build qt6
+# then open http://localhost:6080/vnc.html?autoconnect=1&resize=scale
+# See test-env/README.md for all options.
+
+x-common: &common
+  build:
+    context: .
+  image: onedrive_tray-test-env
+  shm_size: 256m
+
+services:
+  qt6:
+    <<: *common
+    environment:
+      QT_VERSION: "6"
+      ONEDRIVE_MODE: ${ONEDRIVE_MODE:-fake}
+      ONEDRIVE_ARGS: ${ONEDRIVE_ARGS:-}
+      APP_LANG: ${APP_LANG:-}
+    volumes:
+      - ..:/src:ro
+      - build-qt6:/build
+      - onedrive-config:/home/tester/.config/onedrive
+      - onedrive-data:/home/tester/OneDrive
+    ports:
+      - "6080:6080"
+
+  qt5:
+    <<: *common
+    environment:
+      QT_VERSION: "5"
+      ONEDRIVE_MODE: ${ONEDRIVE_MODE:-fake}
+      ONEDRIVE_ARGS: ${ONEDRIVE_ARGS:-}
+      APP_LANG: ${APP_LANG:-}
+    volumes:
+      - ..:/src:ro
+      - build-qt5:/build
+      - onedrive-config:/home/tester/.config/onedrive
+      - onedrive-data:/home/tester/OneDrive
+    ports:
+      - "6081:6080"
+
+volumes:
+  build-qt6:
+  build-qt5:
+  onedrive-config:
+  onedrive-data:

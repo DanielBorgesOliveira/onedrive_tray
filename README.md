@@ -46,6 +46,9 @@ version pass `-DONEDRIVE_TRAY_QT_MAJOR=5` (or `6`) to the first `cmake` command.
 
 Run the unit tests with `ctest --test-dir build`.
 
+To try the app in a ready-made Linux desktop (Docker, also works on Windows and macOS), see
+[test-env/README.md](test-env/README.md).
+
 ### Install
 
 ```
@@ -90,6 +93,7 @@ tests/                  unit tests (Qt Test)
 resources/              icons and the Qt resource file
 translations/           Qt Linguist .ts files
 dist/                   systemd user unit template
+test-env/               Docker test environment (desktop in the browser, fake onedrive)
 ```
 
 ## Translations
