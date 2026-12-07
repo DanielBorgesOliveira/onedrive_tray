@@ -2,31 +2,45 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="it_IT">
 <context>
+    <name>EventLogWindow</name>
+    <message>
+        <location filename="../src/eventlogwindow.cpp" line="24"/>
+        <location filename="../src/eventlogwindow.cpp" line="33"/>
+        <source>Recent events</source>
+        <translation>Eventi recenti</translation>
+    </message>
+    <message>
+        <location filename="../src/eventlogwindow.cpp" line="71"/>
+        <source>failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>IconInfo</name>
     <message>
         <location filename="../src/iconinfo.cpp" line="7"/>
         <source>Blue</source>
-        <translation type="unfinished">Blu</translation>
+        <translation>Blu</translation>
     </message>
     <message>
         <location filename="../src/iconinfo.cpp" line="7"/>
         <source>White</source>
-        <translation type="unfinished">Bianco</translation>
+        <translation>Bianco</translation>
     </message>
     <message>
         <location filename="../src/iconinfo.cpp" line="7"/>
         <source>Red</source>
-        <translation type="unfinished">Rosso</translation>
+        <translation>Rosso</translation>
     </message>
     <message>
         <location filename="../src/iconinfo.cpp" line="7"/>
         <source>Green</source>
-        <translation type="unfinished">Verde</translation>
+        <translation>Verde</translation>
     </message>
     <message>
         <location filename="../src/iconinfo.cpp" line="7"/>
         <source>Black</source>
-        <translation type="unfinished">Nero</translation>
+        <translation>Nero</translation>
     </message>
 </context>
 <context>
@@ -34,17 +48,30 @@
     <message>
         <location filename="../src/morecolors.cpp" line="14"/>
         <source>More colors</source>
-        <translation type="unfinished">Più colori</translation>
+        <translation>Più colori</translation>
     </message>
     <message>
         <location filename="../src/morecolors.cpp" line="18"/>
         <source>Icon color</source>
-        <translation type="unfinished">Colore dell&apos;icona</translation>
+        <translation>Colore dell&apos;icona</translation>
     </message>
     <message>
         <location filename="../src/morecolors.cpp" line="36"/>
         <source>Color your clouds...</source>
-        <translation type="unfinished">Colora le tue nuvole...</translation>
+        <translation>Colora le tue nuvole...</translation>
+    </message>
+</context>
+<context>
+    <name>OnedriveProcess</name>
+    <message>
+        <location filename="../src/onedriveprocess.cpp" line="111"/>
+        <source>OneDrive crashed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/onedriveprocess.cpp" line="113"/>
+        <source>OneDrive exited with code %1.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -52,201 +79,158 @@
     <message>
         <location filename="../src/main.cpp" line="79"/>
         <source>OneDrive</source>
-        <translation type="unfinished">OneDrive</translation>
+        <translation>OneDrive</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="80"/>
         <source>I couldn&apos;t detect any system tray on this system.</source>
-        <translation type="unfinished">Non ho potuto trovare nessun system tray.</translation>
+        <translation>Non ho potuto trovare nessun system tray.</translation>
     </message>
 </context>
 <context>
-    <name>Window</name>
+    <name>TrayApp</name>
     <message>
-        <location filename="../src/window.cpp" line="57"/>
-        <location filename="../src/window.cpp" line="380"/>
-        <source>Recent events</source>
-        <translation type="unfinished">Eventi recenti</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="63"/>
+        <location filename="../src/trayapp.cpp" line="63"/>
         <source>OneDrive started</source>
-        <translation type="unfinished">OneDrive avviato</translation>
+        <translation>OneDrive avviato</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="180"/>
-        <location filename="../src/window.cpp" line="181"/>
-        <source>Synchronization suspended</source>
-        <translation type="unfinished">Sincronizzazione sospesa</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="191"/>
-        <source>Synchronization restarted</source>
-        <translation type="unfinished">Sincronizzazione riavviata</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="99"/>
-        <source>Synchronizing...</source>
-        <translation type="unfinished">Sincronizzazione in corso...</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="133"/>
-        <location filename="../src/window.cpp" line="389"/>
+        <location filename="../src/trayapp.cpp" line="90"/>
+        <location filename="../src/trayapp.cpp" line="322"/>
         <source>Free space: </source>
-        <translation type="unfinished">Spazio libero: </translation>
+        <translation>Spazio libero: </translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="137"/>
+        <location filename="../src/trayapp.cpp" line="94"/>
         <source>Creating local directory</source>
-        <translation type="unfinished">Crea cartella locale</translation>
+        <translation>Crea cartella locale</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="140"/>
+        <location filename="../src/trayapp.cpp" line="97"/>
         <source>Create directory</source>
-        <translation type="unfinished">Crea cartella</translation>
+        <translation>Crea cartella</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="143"/>
+        <location filename="../src/trayapp.cpp" line="100"/>
         <source>Rename</source>
-        <translation type="unfinished">Rinomina</translation>
+        <translation>Rinomina</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="146"/>
+        <location filename="../src/trayapp.cpp" line="103"/>
         <source>Deleting</source>
-        <translation type="unfinished">Elimina</translation>
+        <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="149"/>
+        <location filename="../src/trayapp.cpp" line="106"/>
         <source>Uploading</source>
-        <translation type="unfinished">Carica verso OneDrive</translation>
+        <translation>Carica verso OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="152"/>
+        <location filename="../src/trayapp.cpp" line="109"/>
         <source>Downloading</source>
-        <translation type="unfinished">Scarica da OneDrive</translation>
+        <translation>Scarica da OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="160"/>
+        <location filename="../src/trayapp.cpp" line="127"/>
+        <location filename="../src/trayapp.cpp" line="128"/>
+        <source>Synchronization suspended</source>
+        <translation>Sincronizzazione sospesa</translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="138"/>
+        <source>OneDrive is not running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="140"/>
+        <source>Use &quot;Restart the synchronization&quot; to start it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="153"/>
+        <location filename="../src/trayapp.cpp" line="154"/>
+        <source>Synchronization restarted</source>
+        <translation>Sincronizzazione riavviata</translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="166"/>
+        <source>Synchronizing...</source>
+        <translation>Sincronizzazione in corso...</translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="168"/>
         <source>Sync complete</source>
-        <translation type="unfinished">Sincronizzazione completata</translation>
+        <translation>Sincronizzazione completata</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="318"/>
-        <source>About</source>
-        <translation type="unfinished">A proposito di OneDrive</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="321"/>
-        <source>Run and control OneDrive from the system tray.&lt;br&gt;This is a simple program to create a system tray icon and display program status for onedrive client developed by abraunegg.&lt;br&gt;&lt;br&gt;To see the sincronization progress, change icon color, open onedriver, etc. you can click in the icon on system tray.&lt;br&gt;&lt;br&gt;The program was written in C++ using lib Qt %1.&lt;br&gt;&lt;br&gt;To use the program you must first compile and install the onedrive client available at https://github.com/abraunegg/onedrive.&lt;br&gt;&lt;br&gt;So many thanks to&lt;ul&gt;&lt;li&gt;abraunegg (https://github.com/abraunegg/onedrive)&lt;/li&gt;&lt;li&gt;Daniel Borges Oliveira who developed the first version of this program (https://github.com/DanielBorgesOliveira/onedrive_tray)&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;Feel free to clone and improve this program (https://github.com/DanielBorgesOliveira/onedrive_tray).&lt;br&gt;</source>
-        <oldsource>Run and control OneDrive from the system tray.&lt;br&gt;This is a simple program to create a system tray icon and display program status for onedrive client developed by abraunegg.&lt;br&gt;&lt;br&gt;To see the sincronization progress, change icon color, open onedriver, etc. you can click in the icon on system tray.&lt;br&gt;&lt;br&gt;The program was written in C++ using lib Qt %1.&lt;br&gt;&lt;br&gt;To use the program you must first compile and install the onedrive client available at https://github.com/abraunegg/onedrive.&lt;br&gt;&lt;br&gt;So many thanks to&lt;ul&gt;&lt;li&gt;abraunegg (https://github.com/abraunegg/onedrive)&lt;/li&gt;&lt;li&gt;Daniel Borges Oliveira who developed the first version of this program (https://github.com/DanielBorgesOliveira/onedrive_tray)&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;Feel free to clone and improve this program (https://github.com/bforest76/onedrive_tray).&lt;br&gt;</oldsource>
-        <translation type="unfinished">Avvia e controlla OneDrive dal system tray.&lt;br&gt;Questo è un semplice programma per creare un&apos;icona nel system tray e mostrare lo stato del programma OneDrive client sviluppato da abraunegg.&lt;br&gt;&lt;br&gt;Per visualizzare il progresso della sincronizzazione, cambiare il colore dell&apos;icona, aprire OneDrive, ecc. fare click sull&apos;icona nel system tray.&lt;br&gt;&lt;br&gt;Il programma è stato scritto in C++ usando lib Qt %1.&lt;br&gt;&lt;br&gt;Per usare il programma occorre prima installare il client OneDrive disponibile all&apos;indirizzo https://github.com/abraunegg/onedrive.&lt;br&gt;&lt;br&gt;Particolari ringraziamenti a&lt;ul&gt;&lt;li&gt;abraunegg (https://github.com/abraunegg/onedrive)&lt;/li&gt;&lt;li&gt;Daniel Borges Oliveira, che ha sviluppato la prima versione di questo programma (https://github.com/DanielBorgesOliveira/onedrive_tray)&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;Questo programma può essere copiato e modificato liberamente (https://github.com/bforest76/onedrive_tray).&lt;br&gt;</translation>
-    </message>
-    <message>
-        <location filename="../src/window.cpp" line="277"/>
+        <location filename="../src/trayapp.cpp" line="250"/>
         <source>OneDrive is running with the PID </source>
-        <translation type="unfinished">OneDrive è in esecuzione con il PID </translation>
+        <translation>OneDrive è in esecuzione con il PID </translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="279"/>
+        <location filename="../src/trayapp.cpp" line="252"/>
         <source>OneDrive is not running by some reason. Please restart the program.</source>
-        <translation type="unfinished">OneDrive non è in esecuzione per qualche motivo. Per favore riavviare il programma.</translation>
+        <translation>OneDrive non è in esecuzione per qualche motivo. Per favore riavviare il programma.</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="287"/>
+        <location filename="../src/trayapp.cpp" line="260"/>
         <source>OneDrive</source>
-        <translation type="unfinished">OneDrive</translation>
+        <translation>OneDrive</translation>
     </message>
     <message>
-        <source>Show icon</source>
-        <translation type="obsolete">Mostra l&apos;icona</translation>
+        <location filename="../src/trayapp.cpp" line="295"/>
+        <source>About</source>
+        <translation>A proposito di OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="392"/>
+        <location filename="../src/trayapp.cpp" line="298"/>
+        <source>Run and control OneDrive from the system tray.&lt;br&gt;This is a simple program to create a system tray icon and display program status for onedrive client developed by abraunegg.&lt;br&gt;&lt;br&gt;To see the sincronization progress, change icon color, open onedriver, etc. you can click in the icon on system tray.&lt;br&gt;&lt;br&gt;The program was written in C++ using lib Qt %1.&lt;br&gt;&lt;br&gt;To use the program you must first compile and install the onedrive client available at https://github.com/abraunegg/onedrive.&lt;br&gt;&lt;br&gt;So many thanks to&lt;ul&gt;&lt;li&gt;abraunegg (https://github.com/abraunegg/onedrive)&lt;/li&gt;&lt;li&gt;Daniel Borges Oliveira who developed the first version of this program (https://github.com/DanielBorgesOliveira/onedrive_tray)&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;Feel free to clone and improve this program (https://github.com/DanielBorgesOliveira/onedrive_tray).&lt;br&gt;</source>
+        <translation>Avvia e controlla OneDrive dal system tray.&lt;br&gt;Questo è un semplice programma per creare un&apos;icona nel system tray e mostrare lo stato del programma OneDrive client sviluppato da abraunegg.&lt;br&gt;&lt;br&gt;Per visualizzare il progresso della sincronizzazione, cambiare il colore dell&apos;icona, aprire OneDrive, ecc. fare click sull&apos;icona nel system tray.&lt;br&gt;&lt;br&gt;Il programma è stato scritto in C++ usando lib Qt %1.&lt;br&gt;&lt;br&gt;Per usare il programma occorre prima installare il client OneDrive disponibile all&apos;indirizzo https://github.com/abraunegg/onedrive.&lt;br&gt;&lt;br&gt;Particolari ringraziamenti a&lt;ul&gt;&lt;li&gt;abraunegg (https://github.com/abraunegg/onedrive)&lt;/li&gt;&lt;li&gt;Daniel Borges Oliveira, che ha sviluppato la prima versione di questo programma (https://github.com/DanielBorgesOliveira/onedrive_tray)&lt;/li&gt;&lt;/ul&gt;&lt;br&gt;Questo programma può essere copiato e modificato liberamente (https://github.com/bforest76/onedrive_tray).&lt;br&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/trayapp.cpp" line="325"/>
         <source>Not started</source>
-        <translation type="unfinished">Non avviato</translation>
+        <translation>Non avviato</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="395"/>
+        <location filename="../src/trayapp.cpp" line="328"/>
         <source>&amp;Recent events</source>
-        <translation type="unfinished">&amp;Eventi recenti</translation>
+        <translation>&amp;Eventi recenti</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="398"/>
+        <location filename="../src/trayapp.cpp" line="331"/>
         <source>&amp;Open OneDrive folder</source>
-        <translation type="unfinished">&amp;Apri la cartella di OneDrive</translation>
+        <translation>&amp;Apri la cartella di OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="401"/>
+        <location filename="../src/trayapp.cpp" line="334"/>
         <source>&amp;Restart the synchronization</source>
-        <translation type="unfinished">&amp;Riavvia la sincronizzazione</translation>
+        <translation>&amp;Riavvia la sincronizzazione</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="405"/>
+        <location filename="../src/trayapp.cpp" line="338"/>
         <source>&amp;Suspend the synchronization</source>
-        <translation type="unfinished">&amp;Sospendi la sincronizzazione</translation>
+        <translation>&amp;Sospendi la sincronizzazione</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="425"/>
+        <location filename="../src/trayapp.cpp" line="358"/>
         <source>&amp;More colors...</source>
-        <translation type="unfinished">&amp;Più colori...</translation>
+        <translation>&amp;Più colori...</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="431"/>
+        <location filename="../src/trayapp.cpp" line="364"/>
         <source>&amp;Quit OneDrive</source>
-        <translation type="unfinished">&amp;Termina OneDrive</translation>
+        <translation>&amp;Termina OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="434"/>
+        <location filename="../src/trayapp.cpp" line="367"/>
         <source>&amp;About OneDrive</source>
-        <translation type="unfinished">A &amp;proposito di OneDrive</translation>
+        <translation>A &amp;proposito di OneDrive</translation>
     </message>
     <message>
-        <location filename="../src/window.cpp" line="449"/>
+        <location filename="../src/trayapp.cpp" line="382"/>
         <source>Icon color</source>
-        <translation type="unfinished">Colore dell&apos;icona</translation>
-    </message>
-</context>
-<context>
-    <name>Window_1</name>
-    <message>
-        <source>Configuration...</source>
-        <translation type="obsolete">Configurazione...</translation>
-    </message>
-    <message>
-        <source>OneDrive</source>
-        <translation type="obsolete">OneDrive</translation>
-    </message>
-    <message>
-        <source>The program will keep running in the system tray. To terminate the program, choose &lt;b&gt;Quit&lt;/b&gt; in the context menu of the system tray entry.</source>
-        <translation type="obsolete">Il programma continuerà l&apos;esecuzione nel system tray. Per terminare il programma selezionare &lt;b&gt;Termina&lt;/b&gt; nel menu contestuale del system tray.</translation>
-    </message>
-    <message>
-        <source>Monitor Interval</source>
-        <translation type="obsolete">Intervallo di monitoraggio</translation>
-    </message>
-    <message>
-        <source>Files/Directories to skip:</source>
-        <translation type="obsolete">File/Cartelle da ignorare:</translation>
-    </message>
-    <message>
-        <source>~*|.~*|*.db|Thumbs.db|*encryptable*|~$*|*.pyc|log.*|*.swp|*.swo</source>
-        <translation type="obsolete">~*|.~*|*.db|Thumbs.db|*encryptable*|~$*|*.pyc|log.*|*.swp|*.swo</translation>
-    </message>
-    <message>
-        <source>Syncronization Folder:</source>
-        <translation type="obsolete">Cartella di sincronizzazione:</translation>
-    </message>
-    <message>
-        <source>~/OneDrive</source>
-        <translation type="obsolete">~/OneDrive</translation>
-    </message>
-    <message>
-        <source>Additional Configuration:</source>
-        <translation type="obsolete">Configurazioni addizionali:</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <translation type="obsolete">Salva</translation>
+        <translation>Colore dell&apos;icona</translation>
     </message>
 </context>
 </TS>
