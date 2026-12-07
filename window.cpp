@@ -19,6 +19,7 @@
 #include <QMessageBox>
 #include <QFrame>
 #include <QPixmap>
+#include <QPalette>
 #include <iconinfo.h>
 #include <morecolors.h>
 
@@ -537,17 +538,8 @@ void Window::createTrayIcon()
 
     trayIcon = new QSystemTrayIcon(this);
     currentIconPath = new QString;
+    // Set the initial icon from the bundled SVG, tinted with the saved color.
     changeTrayIcon(true, false);
-
-    QString iconPath;
-    if (QPalette().color(QPalette::WindowText).value() > QPalette().color(QPalette::Window).value()) {
-        // Dark theme.
-        iconPath = ":/images/onedrive-grey.png";
-    } else {
-        iconPath = ":/images/onedrive-blue.png";
-    }
-
-    trayIcon = new QSystemTrayIcon(QIcon(/*":/images/onedrive-blue.png"*/iconPath), this);
 
     trayIcon->setContextMenu(trayIconMenu);
     trayIcon->show();
@@ -563,7 +555,13 @@ void Window::loadSettings()
 {
     appConfig = new AppConfiguration;
     QSettings settings;
-    appConfig->iconColor = settings.value("Tray/IconColor", QColor(Qt::blue)).value<QColor>();
+    // Default icon color when none is saved yet: white on dark themes, blue otherwise.
+    const QPalette palette;
+    const bool darkTheme = palette.color(QPalette::WindowText).value() > palette.color(QPalette::Window).value();
+    const QColor defaultIconColor = darkTheme ? QColor(Qt::white) : QColor(Qt::blue);
+    appConfig->iconColor = settings.value("Tray/IconColor", defaultIconColor).value<QColor>();
+    if (!appConfig->iconColor.isValid())
+        appConfig->iconColor = defaultIconColor;
     settings.beginGroup("RecentEventWindow");
     appConfig->size = settings.value("Size", QSize(400, 300)).toSize();
     appConfig->pos = settings.value("Position", QPoint(0, 0)).toPoint();
