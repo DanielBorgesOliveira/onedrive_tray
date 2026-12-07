@@ -88,7 +88,12 @@ The settings (icon color, window size and position) are stored in
 
 ```
 CMakeLists.txt          build definition
-src/                    application sources
+src/                    application sources:
+  trayapp.*             tray icon, menu, and the glue between the parts
+  onedriveprocess.*     runs the onedrive client and parses its output (no GUI code)
+  outputparser.*        turns one line of onedrive output into an event (no GUI code)
+  eventlogwindow.*      the "Recent events" window
+  settings.*            loading and saving the settings
 tests/                  unit tests (Qt Test)
 resources/              icons and the Qt resource file
 translations/           Qt Linguist .ts files
@@ -105,11 +110,16 @@ The translations are the `translations/onedrive_tray_xx.ts` files. To add a lang
 2. Re-run `cmake -S . -B build` so the new file is picked up.
 3. Refresh the file with the current source strings. With Qt 6: `cmake --build build --target update_translations`.
    With Qt 5: `lupdate src -ts translations/onedrive_tray_xx.ts`.
-4. Translate it with `linguist translations/onedrive_tray_xx.ts`.
+4. Translate it with `linguist translations/onedrive_tray_xx.ts`. Mark each entry as done
+   (Ctrl+Enter): entries left "unfinished" are not shown in the application.
 5. Rebuild. The translation is compiled and embedded automatically.
 
 To test a translation without rebuilding, put a compiled `onedrive_tray_xx.qm` next to the binary;
 it takes precedence over the embedded one.
+
+The application parses the console output of the onedrive client v2.5 (and the older v2.4).
+If a client update changes its messages, update `src/outputparser.cpp`, its tests in
+`tests/tst_outputparser.cpp` and the fake client in `test-env/fake-onedrive`.
 
 See the [Qt Linguist manual](https://doc.qt.io/qt-6/qtlinguist-index.html) for more.
 

@@ -38,12 +38,14 @@ message(STATUS "Building against Qt ${Qt${QT_VERSION_MAJOR}_VERSION}")
 option(BUILD_TESTING "Build the unit tests" ON)
 
 # ---------------------------------------------------------------------------
-# Core library: the onedrive output parser, kept free of any GUI code so it
-# can be unit tested.
+# Core library: the onedrive output parser and process wrapper, kept free of
+# any GUI code so they can be unit tested.
 # ---------------------------------------------------------------------------
 add_library(onedrive_tray_core STATIC
     src/outputparser.cpp
-    src/outputparser.h)
+    src/outputparser.h
+    src/onedriveprocess.cpp
+    src/onedriveprocess.h)
 target_include_directories(onedrive_tray_core PUBLIC src)
 target_link_libraries(onedrive_tray_core PUBLIC Qt${QT_VERSION_MAJOR}::Core)
 target_compile_definitions(onedrive_tray_core PUBLIC
@@ -56,8 +58,12 @@ configure_file(src/config.h.in ${CMAKE_CURRENT_BINARY_DIR}/generated/config.h @O
 
 add_executable(onedrive_tray
     src/main.cpp
-    src/window.cpp
-    src/window.h
+    src/trayapp.cpp
+    src/trayapp.h
+    src/eventlogwindow.cpp
+    src/eventlogwindow.h
+    src/settings.cpp
+    src/settings.h
     src/iconinfo.cpp
     src/iconinfo.h
     src/morecolors.cpp
