@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QString>
+#include <QMetaType>
 #include <QtGlobal>
 
 // Parses the console output of the abraunegg onedrive client, one line at a
@@ -33,3 +34,5 @@ struct Event {
 [[nodiscard]] Event parseLine(const QString &line);
 
 }  // namespace OutputParser
+
+Q_DECLARE_METATYPE(OutputParser::Event)

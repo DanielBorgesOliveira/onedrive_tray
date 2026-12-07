@@ -42,6 +42,10 @@ xdotool search --name "Recent events" >/dev/null || fail "the Recent events wind
 import -window root "$OUT/smoke-test.png"
 
 grep -q '"--confdir", "~/my conf", "--monitor"' "$OUT/app.log" || fail "quoted --onedrive-args were not split correctly"
+
+# A second left click closes the window, which saves its geometry
+xdotool mousemove 16 16 click 1
+sleep 1
 [[ -f $HOME/.config/onedrive_tray/onedrive_tray.conf ]] || fail "settings file was not written"
 
 echo "Smoke test passed. Screenshot: $OUT/smoke-test.png"

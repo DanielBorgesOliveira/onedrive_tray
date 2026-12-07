@@ -1,6 +1,6 @@
 #include "config.h"
 #include "iconinfo.h"
-#include "window.h"
+#include "trayapp.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
@@ -82,6 +82,6 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    Window window(parser.value(onedrivePathOption), parser.value(onedriveArgsOption));
+    TrayApp trayApp(parser.value(onedrivePathOption), parser.value(onedriveArgsOption));
     return QApplication::exec();
 }
